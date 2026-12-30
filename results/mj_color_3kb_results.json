@@ -1,0 +1,930 @@
+{
+  "dev": false,
+  "vision_only_firewall": true,
+  "external_model_bytes": 0,
+  "policy_path": "mj_demo/policy_color_3kb.py",
+  "policy_bytes_utf8": 3664,
+  "policy_sha256": "b07943e8c3c3d3cc6d2ae0a3018e47180ecf46eddf7c66c6aa8ac1bc565644f5",
+  "ast_violations": [],
+  "summary": {
+    "color_clean": {
+      "passed": 20,
+      "total": 25,
+      "rate": 0.8,
+      "mean_steps": 319.6
+    },
+    "color_perturb": {
+      "passed": 16,
+      "total": 25,
+      "rate": 0.64,
+      "mean_steps": 361.5
+    }
+  },
+  "overall": {
+    "passed": 36,
+    "total": 50,
+    "rate": 0.72
+  },
+  "episodes": [
+    {
+      "stage": "color_clean",
+      "seed": 70000,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 308,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.12
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70001,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 311,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 3.93
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70002,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 9.6
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70003,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 380,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.51
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70004,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 301,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.44
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70005,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 296,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.82
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70006,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 393,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 6.14
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70007,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 308,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.39
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70008,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 296,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.21
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70009,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 291,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.2
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70010,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 305,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.43
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70011,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 343,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.98
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70012,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 383,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.36
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70013,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 226,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 3.18
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70014,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 354,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.36
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70015,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 357,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.21
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70016,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "wall_sec": 10.64
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70017,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "wall_sec": 10.6
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70018,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 382,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.33
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70019,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "wall_sec": 7.86
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70020,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 396,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.08
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70021,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 224,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 2.37
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70022,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 309,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 3.25
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70023,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "wall_sec": 8.22
+    },
+    {
+      "stage": "color_clean",
+      "seed": 70024,
+      "word": "JEPA",
+      "perturb": false,
+      "perturb_count": 0,
+      "perturb_frames": 0,
+      "success": true,
+      "steps": 228,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 3.58
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70100,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 308,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.59
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70101,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 379,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.49
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70102,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 312,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.43
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70103,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 421,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 6.31
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70104,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "wall_sec": 10.56
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70105,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 357,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.0
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70106,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 424,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.81
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70107,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "wall_sec": 10.02
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70108,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 10.56
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70109,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 383,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.26
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70110,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 374,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.02
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70111,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "wall_sec": 9.92
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70112,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 448,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.96
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70113,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "wall_sec": 10.62
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70114,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "wall_sec": 10.43
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70115,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "wall_sec": 10.67
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70116,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 396,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.48
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70117,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "wall_sec": 10.6
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70118,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 413,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.99
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70119,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 364,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 5.32
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70120,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "wall_sec": 11.64
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70121,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 299,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.79
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70122,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 306,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.88
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70123,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 2,
+      "perturb_frames": 48,
+      "success": true,
+      "steps": 295,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.69
+    },
+    {
+      "stage": "color_perturb",
+      "seed": 70124,
+      "word": "JEPA",
+      "perturb": true,
+      "perturb_count": 1,
+      "perturb_frames": 24,
+      "success": true,
+      "steps": 305,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "wall_sec": 4.87
+    }
+  ]
+}

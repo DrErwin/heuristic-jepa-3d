@@ -1,0 +1,1219 @@
+{
+  "dev": false,
+  "seed_base": 60000,
+  "vision_only_firewall": true,
+  "zero_shot_model": true,
+  "model_path": "models/proto_bin_r2_s16_ans.bin",
+  "model_sha256": "f4e55aa39c02ebd4feb06962fb561a0ef7a2d2c89910e6d3090ef25bb9bd7f8c",
+  "policy_path": "mj_demo/policy_mj.py",
+  "policy_sha256": "ee98f0070e8db64a244af3167d480b950e6d8efbb0efcc64ee468a8548c7c072",
+  "ast_violations": [],
+  "byte_audit": {
+    "code_bytes": 19345,
+    "model_bytes": 511,
+    "total_raw_bytes": 19856,
+    "compressed_bytes": 8748,
+    "codec": "zstd-19"
+  },
+  "frozen_hashes": {
+    "checked": 30,
+    "unique_files": 13,
+    "mismatches": []
+  },
+  "summary": {
+    "stage1_perturb": {
+      "passed": 19,
+      "total": 20,
+      "rate": 0.95,
+      "mean_steps": 412.3,
+      "mean_slot_acc": 0.9875
+    },
+    "stage2_clutter": {
+      "passed": 13,
+      "total": 20,
+      "rate": 0.65,
+      "mean_steps": 498.8,
+      "mean_slot_acc": 0.9
+    },
+    "stage3_unseen": {
+      "passed": 4,
+      "total": 20,
+      "rate": 0.2,
+      "mean_steps": 423.2,
+      "mean_slot_acc": 0.6748
+    }
+  },
+  "overall": {
+    "passed": 36,
+    "total": 60,
+    "rate": 0.6,
+    "mean_slot_acc": 0.8541
+  },
+  "episodes": [
+    {
+      "stage": "stage1_perturb",
+      "seed": 60000,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 459,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 6.75
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60001,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 414,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 5.14
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60002,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 341,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 5.46
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60003,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 375,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 5.79
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60004,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 416,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 6.3
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60005,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 500,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 7.71
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60006,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 273,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 4.19
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60007,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 423,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 6.24
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60008,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 706,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 10.61
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60009,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 501,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 7.54
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60010,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 328,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 5.05
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60011,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": false,
+      "steps": 750,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 11.98
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60012,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 332,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 5.01
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60013,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 346,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 5.32
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60014,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 414,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 6.18
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60015,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 499,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 7.7
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60016,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 360,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 5.55
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60017,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 400,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 6.2
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60018,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 288,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 24,
+      "wall_sec": 4.63
+    },
+    {
+      "stage": "stage1_perturb",
+      "seed": 60019,
+      "word": "JEPA",
+      "n_distractors": 0,
+      "n_blockers": 0,
+      "perturb": true,
+      "success": true,
+      "steps": 459,
+      "max_steps": 750,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 48,
+      "wall_sec": 7.02
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61000,
+      "word": "JEPA",
+      "n_distractors": 10,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 23.24
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61001,
+      "word": "JEPA",
+      "n_distractors": 11,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 22.39
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61002,
+      "word": "JEPA",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 429,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 7.05
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61003,
+      "word": "JEPA",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 515,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 8.35
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61004,
+      "word": "JEPA",
+      "n_distractors": 14,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 16.73
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61005,
+      "word": "JEPA",
+      "n_distractors": 15,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 426,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 9.16
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61006,
+      "word": "JEPA",
+      "n_distractors": 16,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 28.89
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61007,
+      "word": "JEPA",
+      "n_distractors": 10,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 433,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 8.53
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61008,
+      "word": "JEPA",
+      "n_distractors": 11,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 365,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 7.09
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61009,
+      "word": "JEPA",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 22.08
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61010,
+      "word": "JEPA",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 420,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 8.28
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61011,
+      "word": "JEPA",
+      "n_distractors": 14,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 408,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 8.5
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61012,
+      "word": "JEPA",
+      "n_distractors": 15,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 420,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 8.88
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61013,
+      "word": "JEPA",
+      "n_distractors": 16,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 409,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 9.06
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61014,
+      "word": "JEPA",
+      "n_distractors": 10,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 580,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 11.65
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61015,
+      "word": "JEPA",
+      "n_distractors": 11,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 571,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 11.84
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61016,
+      "word": "JEPA",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 561,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 11.21
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61017,
+      "word": "JEPA",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 947,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 19.06
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61018,
+      "word": "JEPA",
+      "n_distractors": 14,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 26.22
+    },
+    {
+      "stage": "stage2_clutter",
+      "seed": 61019,
+      "word": "JEPA",
+      "n_distractors": 15,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1000,
+      "max_steps": 1000,
+      "slots_ok": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 27.06
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62000,
+      "word": "TRINKLE",
+      "n_distractors": 11,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 28.05
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62001,
+      "word": "CODE",
+      "n_distractors": 14,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 327,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 6.52
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62002,
+      "word": "ROBOT",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 28.23
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62003,
+      "word": "ASTRA",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 33.25
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62004,
+      "word": "PIXEL",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 20.57
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62005,
+      "word": "STACK",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 21.56
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62006,
+      "word": "WORLD",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 23.22
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62007,
+      "word": "MODEL",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 19.78
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62008,
+      "word": "AGENT",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 411,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 5.93
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62009,
+      "word": "LOGIC",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 19.2
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62010,
+      "word": "MANGO",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 21.92
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62011,
+      "word": "ZEBRA",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 21.19
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62012,
+      "word": "QUEEN",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 429,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 6.12
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62013,
+      "word": "BLOCK",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 20.79
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62014,
+      "word": "LEARN",
+      "n_distractors": 13,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 21.11
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62015,
+      "word": "SEARCH",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 20.78
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62016,
+      "word": "PUZZLE",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 19.97
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62017,
+      "word": "VORTEX",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 20.44
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62018,
+      "word": "KNIGHT",
+      "n_distractors": 12,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": true,
+      "steps": 526,
+      "max_steps": 1300,
+      "slots_ok": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 7.79
+    },
+    {
+      "stage": "stage3_unseen",
+      "seed": 62019,
+      "word": "MIND",
+      "n_distractors": 14,
+      "n_blockers": 1,
+      "perturb": false,
+      "success": false,
+      "steps": 1300,
+      "max_steps": 1300,
+      "slots_ok": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "perturb_frames": 0,
+      "wall_sec": 19.17
+    }
+  ],
+  "round": "r2"
+}

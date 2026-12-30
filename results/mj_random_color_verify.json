@@ -1,0 +1,295 @@
+{
+  "preview": {
+    "preview_png": "media/mj_random_color_preview.png",
+    "fg_lum_p10": 141.21900939941406,
+    "fg_lum_p50": 209.63800048828125,
+    "fg_lum_p90": 224.95899963378906,
+    "fg_sat_p95": 51.0,
+    "fg_sat_max": 54.0,
+    "maple_overhead_mean": 68.55282552083334
+  },
+  "physics": {
+    "min_dists_mm": [
+      48.33,
+      48.11,
+      47.73,
+      48.36,
+      47.87,
+      48.82,
+      47.29,
+      48.02,
+      48.46,
+      48.02
+    ],
+    "max_settle_vel_mps": 3e-05,
+    "switch_max_move_mm": 5e-05,
+    "pastel_textures_cached": 832
+  },
+  "zero_shot_104": {
+    "total": 104,
+    "detected": 104,
+    "correct": 101,
+    "accuracy_pct": 97.12,
+    "wrong_cases": [
+      [
+        "I",
+        "L",
+        "verdanab",
+        "peach"
+      ],
+      [
+        "M",
+        "H",
+        "verdanab",
+        "peach"
+      ],
+      [
+        "Q",
+        "O",
+        "verdanab",
+        "lavender"
+      ]
+    ],
+    "per_color": {
+      "sky": [
+        11,
+        11
+      ],
+      "mint": [
+        13,
+        13
+      ],
+      "coral": [
+        16,
+        16
+      ],
+      "lavender": [
+        17,
+        18
+      ],
+      "butter": [
+        11,
+        11
+      ],
+      "peach": [
+        10,
+        12
+      ],
+      "sage": [
+        9,
+        9
+      ],
+      "ice": [
+        14,
+        14
+      ]
+    }
+  },
+  "pastel_15ep": {
+    "s1p": 3,
+    "s2": 4,
+    "s3": 3,
+    "total": 10,
+    "rows": [
+      [
+        "stage1_perturb",
+        "JEPA",
+        1100,
+        true,
+        695,
+        9.22
+      ],
+      [
+        "stage1_perturb",
+        "JEPA",
+        1101,
+        true,
+        498,
+        6.82
+      ],
+      [
+        "stage1_perturb",
+        "JEPA",
+        1102,
+        true,
+        319,
+        4.25
+      ],
+      [
+        "stage1_perturb",
+        "JEPA",
+        1103,
+        false,
+        750,
+        10.48
+      ],
+      [
+        "stage1_perturb",
+        "JEPA",
+        1104,
+        false,
+        750,
+        10.63
+      ],
+      [
+        "stage2_clutter",
+        "JEPA",
+        1120,
+        false,
+        950,
+        17.52
+      ],
+      [
+        "stage2_clutter",
+        "JEPA",
+        1121,
+        true,
+        336,
+        5.45
+      ],
+      [
+        "stage2_clutter",
+        "JEPA",
+        1122,
+        true,
+        610,
+        10.26
+      ],
+      [
+        "stage2_clutter",
+        "JEPA",
+        1123,
+        true,
+        497,
+        7.91
+      ],
+      [
+        "stage2_clutter",
+        "JEPA",
+        1124,
+        true,
+        402,
+        6.4
+      ],
+      [
+        "stage3_unseen",
+        "CODE",
+        1140,
+        false,
+        950,
+        14.58
+      ],
+      [
+        "stage3_unseen",
+        "PLAY",
+        1141,
+        true,
+        423,
+        6.27
+      ],
+      [
+        "stage3_unseen",
+        "DATA",
+        1142,
+        true,
+        394,
+        5.88
+      ],
+      [
+        "stage3_unseen",
+        "SORT",
+        1143,
+        false,
+        950,
+        13.66
+      ],
+      [
+        "stage3_unseen",
+        "PLAN",
+        1144,
+        true,
+        801,
+        11.54
+      ]
+    ]
+  },
+  "stress_5ep": {
+    "total": 0,
+    "rows": [
+      [
+        "stage2_clutter",
+        "JEPA",
+        1200,
+        {
+          "noise_std": 4.0,
+          "brightness": 0.9,
+          "blur_sigma": 0.35
+        },
+        false,
+        900,
+        16.22
+      ],
+      [
+        "stage1_perturb",
+        "CODE",
+        1201,
+        {
+          "noise_std": 6.0,
+          "brightness": 0.85,
+          "blur_sigma": 0.5
+        },
+        false,
+        850,
+        14.96
+      ],
+      [
+        "stage2_clutter",
+        "PLAY",
+        1202,
+        {
+          "noise_std": 5.0,
+          "brightness": 0.8,
+          "blur_sigma": 0.45
+        },
+        false,
+        950,
+        17.83
+      ],
+      [
+        "stage3_unseen",
+        "SORT",
+        1203,
+        {
+          "noise_std": 8.0,
+          "brightness": 0.88,
+          "blur_sigma": 0.6
+        },
+        false,
+        900,
+        15.89
+      ],
+      [
+        "stage1_perturb",
+        "DATA",
+        1204,
+        {
+          "noise_std": 10.0,
+          "brightness": 0.78,
+          "blur_sigma": 0.7
+        },
+        false,
+        850,
+        13.66
+      ]
+    ]
+  },
+  "hashes": {
+    "frozen_final": {
+      "checked": 30,
+      "unique_files": 13,
+      "mismatches": []
+    },
+    "baseline_mismatches": []
+  },
+  "elapsed_s": 227.03
+}

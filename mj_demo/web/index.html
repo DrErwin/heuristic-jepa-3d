@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heuristic 3D Dual-Arm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Cpath d='M16 0h16v32H16z' fill='%23fb923c'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%230a0d12'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <h1 class="brand-name" data-i18n="brandName">Heuristic 3D Dual-Arm</h1>
+    </div>
+
+    <nav class="nav-switcher" role="tablist" data-i18n-aria="navAria" aria-label="Main views">
+      <button type="button" class="nav-tab active" data-tab="live" role="tab" aria-selected="true" data-i18n="tabLive">Live Control</button>
+      <button type="button" class="nav-tab" data-tab="videos" role="tab" aria-selected="false" data-i18n="tabVideos">Videos</button>
+      <button type="button" class="nav-tab" data-tab="code" role="tab" aria-selected="false" data-i18n="tabCode">Source &amp; Brain</button>
+      <button type="button" class="nav-tab" data-tab="bench" role="tab" aria-selected="false" data-i18n="tabBench">Benchmarks</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+      <a
+        class="github-pill"
+        href="https://github.com/DrErwin/heuristic-jepa-3d"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-i18n-aria="githubAria"
+        aria-label="Open GitHub repository"
+      >
+        <svg class="gh-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub ↗</span>
+      </a>
+      <div class="isolation-status" id="firewallBadge" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="visionOnly">Vision Only</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ══ View 1: Live Interactive 3D Stage ══ -->
+    <section id="tab-live" class="tab-panel active" data-i18n-aria="tabLive" aria-label="Live Control">
+      <!-- Top Studio Environment & Noise Bar -->
+      <div class="env-bar" role="region" data-i18n-aria="envBarAria" aria-label="Environment and camera quality controls">
+        <div class="env-group" id="envStyleGroup">
+          <span class="env-label" data-i18n="optColor">Style</span>
+          <div class="seg-group" id="colorModeGroup" role="group" data-i18n-aria="optColor" aria-label="Style">
+            <button type="button" class="seg-btn active" data-color-mode="maple" data-i18n="colorMaple">Wood</button>
+            <button type="button" class="seg-btn" data-color-mode="random_pastel" data-i18n="colorPastel">Pastel</button>
+          </div>
+        </div>
+
+        <span class="env-sep" aria-hidden="true"></span>
+
+        <div class="env-group" id="envGapGroup">
+          <span class="env-label" data-i18n="optSpacing">Gap</span>
+          <div class="seg-group" id="clutterGroup" role="group" data-i18n-aria="optSpacing" aria-label="Gap">
+            <button type="button" class="seg-btn active" data-tight="0" data-i18n="spaceNormal">14 mm</button>
+            <button type="button" class="seg-btn" data-tight="1" data-i18n="spaceTight">Tight</button>
+          </div>
+        </div>
+
+        <span class="env-sep" aria-hidden="true"></span>
+
+        <div class="env-sliders">
+          <label class="env-slider" for="slNoise">
+            <span class="env-label" data-i18n="slNoiseLabel">Noise</span>
+            <input id="slNoise" type="range" min="0" max="16" step="0.5" value="0" />
+            <strong class="env-val" id="valNoise">0.0</strong>
+          </label>
+          <label class="env-slider" for="slBright">
+            <span class="env-label" data-i18n="slBrightLabel">Light</span>
+            <input id="slBright" type="range" min="45" max="100" step="1" value="100" />
+            <strong class="env-val env-val-pct" id="valBright">100%</strong>
+          </label>
+          <label class="env-slider" for="slBlur">
+            <span class="env-label" data-i18n="slBlurLabel">Blur</span>
+            <input id="slBlur" type="range" min="0" max="1.2" step="0.05" value="0" />
+            <strong class="env-val" id="valBlur">0.00</strong>
+          </label>
+        </div>
+
+        <span class="env-sep" aria-hidden="true"></span>
+
+        <div class="env-actions">
+          <span class="env-state" id="degradeBadge">Clean</span>
+          <button type="button" class="env-pill danger" id="btnDegExtreme" data-i18n="degHarsh">Harsh</button>
+          <button type="button" class="env-pill" id="btnDegClear" data-i18n="degClear">Reset</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Hero Column (~68%) -->
+        <div class="hero-col">
+          <div class="viewport-frame" id="showcaseStage" data-i18n-aria="viewportAria" aria-label="Live 3D dual-arm viewport. Drag blocks to perturb">
+            <img id="showcaseImg" data-i18n-alt="viewportAlt" alt="Live 3D dual-arm viewport" draggable="false" />
+            <canvas id="showcaseOverlay" class="vp-overlay"></canvas>
+
+            <div class="vp-hud">
+              <div class="vp-hud-left">
+                <div class="glass-group" id="cameraPills" role="group" data-i18n-aria="cameraAria" aria-label="Camera presets">
+                  <button type="button" class="cam-btn active" data-cam="showcase" data-i18n="camCinema">Cinema</button>
+                  <button type="button" class="cam-btn" data-cam="front_rail" data-i18n="camCloseUp">Close-Up</button>
+                  <button type="button" class="cam-btn" data-cam="top_studio" data-i18n="camTopDown">Top-Down</button>
+                </div>
+                <div class="slot-strip" id="slotPills" data-i18n-aria="slotAria" aria-label="Letter slot progress"></div>
+              </div>
+
+              <div class="vp-hud-right">
+                <span class="status-chip" id="liveStatusChip">Running</span>
+                <button type="button" class="rec-btn" id="btnRecord" data-i18n-aria="recAria" aria-label="Record video">● Record</button>
+                <a class="dl-pill" id="btnDownloadRec" href="#" download hidden data-i18n="downloadClip">Download</a>
+                <button type="button" class="preview-pill" id="btnPreviewRec" hidden data-i18n="previewClip">Preview</button>
+              </div>
+            </div>
+
+            <div class="vp-banner" id="vpBanner" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Recorded MP4 inline preview drawer (only shown when user clicks Preview) -->
+          <div class="card preview-drawer" id="recPreviewBox" hidden>
+            <div class="card-head">
+              <h2 class="card-title" id="recPreviewTitle">Clip Preview</h2>
+              <button type="button" class="ghost-btn" id="btnClosePreview" data-i18n="collapse">Hide</button>
+            </div>
+            <video id="recPreviewVideo" class="preview-video" controls preload="metadata"></video>
+          </div>
+
+          <!-- Single Clean 14-Joint Live Rhythm Card -->
+          <div class="card joint-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="jointTitle">14-Joint Live Motion</h2>
+              <span class="meta-label" id="gripForceTag">Grip L 0.0 · R 0.0 N</span>
+            </div>
+            <div class="joint-cols">
+              <div class="arm-group">
+                <div class="arm-label left" data-i18n="leftArm">Left Arm (7-DoF)</div>
+                <div id="leftJoints" class="joint-list"></div>
+              </div>
+              <div class="arm-group">
+                <div class="arm-label right" data-i18n="rightArm">Right Arm (7-DoF)</div>
+                <div id="rightJoints" class="joint-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Calm Control Rail (~32%, ONLY 3 clean cards) -->
+        <aside class="control-rail" data-i18n-aria="controlRailAria" aria-label="Control panel">
+          <!-- Card 1: Version & Task -->
+          <section class="card control-card">
+            <h2 class="card-title" data-i18n="versionTaskTitle">Version &amp; Task</h2>
+
+            <div class="version-switch" role="group" data-i18n-aria="versionAria" aria-label="Algorithm version">
+              <button type="button" class="ver-btn" id="btnVerSimple" data-version="simple" data-i18n="verSimple">Minimal 3.58 KB</button>
+              <button type="button" class="ver-btn active" id="btnVerGeneral" data-version="general" data-i18n="verGeneral">Generalized 18.9 KB</button>
+            </div>
+
+            <div class="task-pills" id="generalTaskPills" role="group" data-i18n-aria="taskAria" aria-label="Task selector">
+              <button type="button" class="task-btn active" data-mode="general_s1" data-i18n="taskS1">Spell JEPA</button>
+              <button type="button" class="task-btn" data-mode="general_s2" data-i18n="taskS2">Clutter JEPA</button>
+              <button type="button" class="task-btn" data-mode="general_s3" data-i18n="taskS3">Custom Word</button>
+            </div>
+
+            <form id="wordForm" class="word-row">
+              <input
+                id="wordInput"
+                class="word-input"
+                type="text"
+                maxlength="64"
+                value="JEPA"
+                data-i18n-placeholder="wordPlaceholder"
+                data-i18n-aria="wordAria"
+                placeholder="Word or queue, e.g. JEPA, CODE"
+                aria-label="Target word or queue"
+                spellcheck="false"
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-btn" data-i18n="runBtn">Run</button>
+            </form>
+
+            <div class="preset-row" data-i18n-aria="presetAria" aria-label="Word presets">
+              <button type="button" class="preset-chip" data-preset="JEPA">JEPA</button>
+              <button type="button" class="preset-chip" data-preset="TRINKLE">TRINKLE</button>
+              <button type="button" class="preset-chip" data-preset="JEPA,CODE">JEPA→CODE</button>
+            </div>
+
+            <div class="queue-progress" id="queueStatusRow" hidden data-i18n-aria="queueAria" aria-label="Queue progress"></div>
+
+            <div class="action-grid" role="group" data-i18n-aria="actionAria" aria-label="Quick actions">
+              <button type="button" class="tool-btn warn" id="btnPerturbRand" data-i18n="actPerturb">Perturb</button>
+              <button type="button" class="tool-btn" id="btnReset" data-i18n="actReset">Reset</button>
+              <button type="button" class="tool-btn" id="btnPause">Pause</button>
+              <button type="button" class="tool-btn" id="btnSpeed">2×</button>
+            </div>
+          </section>
+
+          <!-- Card 2: Interactive Overhead Drag -->
+          <section class="card drag-card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="dragTitle">Overhead Drag</h2>
+              <button type="button" class="switch-pill on" id="btnToggleAiOverlay" aria-pressed="true">
+                <span class="switch-dot" aria-hidden="true"></span>
+                <span data-i18n="aiOverlay">AI Vision</span>
+              </button>
+            </div>
+
+            <div class="overhead-stage" id="overheadWrap" data-i18n-aria="overheadAria" aria-label="Overhead desk drag view">
+              <canvas id="overheadCanvas" width="480" height="360" class="overhead-canvas"></canvas>
+            </div>
+
+            <div class="wrist-strip">
+              <div class="wrist-thumb left">
+                <img id="wristLImg" data-i18n-alt="wristLAlt" alt="Left wrist camera" draggable="false" />
+                <span class="wrist-label left" data-i18n="wristLeft">Left Wrist</span>
+              </div>
+              <div class="wrist-thumb right">
+                <img id="wristRImg" data-i18n-alt="wristRAlt" alt="Right wrist camera" draggable="false" />
+                <span class="wrist-label right" data-i18n="wristRight">Right Wrist</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══ View 2: Demo Videos (2-Card Cinema) ══ -->
+    <section id="tab-videos" class="tab-panel" data-i18n-aria="tabVideos" aria-label="Videos">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="tabVideos">Videos</h2>
+        <button type="button" class="ghost-btn" id="btnRefreshVideos" data-i18n="refreshBtn">Refresh</button>
+      </div>
+      <div class="cinema-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- ══ View 3: Algorithm Source & 511 B Brain Decoder ══ -->
+    <section id="tab-code" class="tab-panel" data-i18n-aria="tabCode" aria-label="Source & Brain">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="tabCode">Source &amp; Brain</h2>
+        <div class="version-switch compact" id="codeVersionSwitch" role="group" data-i18n-aria="codeSwitchAria" aria-label="Source version switch"></div>
+      </div>
+
+      <div class="code-layout">
+        <div class="card code-card">
+          <div class="card-head">
+            <div class="code-meta-group">
+              <h3 class="card-title" id="codeTitle">Minimal · Zero Weights</h3>
+              <span class="byte-badge" id="codeByteBadge">3,664 B</span>
+              <span class="ok-badge" id="codeAuditBadge">0 Violations</span>
+            </div>
+            <button type="button" class="ghost-btn" id="btnCopyCode" data-i18n="copyCode">Copy Code</button>
+          </div>
+          <pre class="code-pre" id="codeViewer">Loading source...</pre>
+        </div>
+
+        <aside class="card brain-card">
+          <div class="card-head">
+            <h3 class="card-title" data-i18n="brainTitle">511-Byte Vision Brain</h3>
+            <span class="byte-badge" id="b511Bytes">511 B</span>
+          </div>
+          <div class="brain-body">
+            <div class="brain-actions">
+              <button type="button" class="primary-btn full" id="btnDecode511" data-i18n="decodeAnimate">Decode 26 Letters</button>
+              <button type="button" class="ghost-btn" id="btnDecodeInstant" data-i18n="decodeInstant">Show All</button>
+            </div>
+            <div class="brain-status" id="decodeStatus" data-i18n="decodeIdle">Decode live to inspect all 26 letter templates</div>
+            <div class="proto-grid" id="protoGrid" data-i18n-aria="protoAria" aria-label="26 letter templates"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══ View 4: Verified 3D Benchmarks ══ -->
+    <section id="tab-bench" class="tab-panel" data-i18n-aria="tabBench" aria-label="Benchmarks">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="tabBench">Benchmarks</h2>
+        <button type="button" class="ghost-btn" id="btnRefreshBench" data-i18n="refreshBtn">Refresh</button>
+      </div>
+      <div id="benchContent"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "chosen_model": "models/proto_bin_r2_s16_ans.bin",
+  "frozen_model": "models/proto_bin_r2_s16_ans.bin",
+  "frozen_bytes": 511,
+  "zero_shot": {
+    "n": 160,
+    "letter_acc": 1.0,
+    "joint_acc": 1.0,
+    "sample_errors": []
+  },
+  "refit": null
+}
