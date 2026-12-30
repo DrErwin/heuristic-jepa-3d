@@ -156,8 +156,8 @@ MODES: dict[str, dict[str, Any]] = {
     },
 }
 
-HOME_LEFT = (-0.25, 0.19, 0.20, math.pi / 2.0, 0.034)
-HOME_RIGHT = (0.25, 0.19, 0.20, math.pi / 2.0, 0.034)
+HOME_LEFT = (-0.38, 0.28, 0.22, math.pi / 2.0, 0.034)
+HOME_RIGHT = (0.38, 0.28, 0.22, math.pi / 2.0, 0.034)
 HOME_CTRL = np.array(ik(0, *HOME_LEFT) + ik(1, *HOME_RIGHT), dtype=np.float32)
 
 
@@ -1177,7 +1177,7 @@ class LiveSimEngine:
         else:
             total_req = len(word) + len(extra_letters)
             if len(extra_letters) > 0:
-                n_dist = max(2, min(8, 17 - total_req))
+                n_dist = max(4, min(8, 18 - total_req))
             else:
                 n_dist = max(4, min(14, 18 - len(word)))
             fonts = fonts_override if fonts_override is not None else (TEST_FONTS if word != "JEPA" else TRAIN_FONTS)
