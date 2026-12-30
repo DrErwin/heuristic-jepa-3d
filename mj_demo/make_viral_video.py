@@ -151,29 +151,41 @@ def _draw_overlay(
 
     # Optional Closing Scoreboard Card overlaid cleanly on the completed 3D scene
     if closing_stats is not None:
-        cx0, cy0, cx1, cy1 = 240, 114, 1040, 566
-        dr.rounded_rectangle((cx0, cy0, cx1, cy1), radius=16, fill=(11, 14, 20, 230), outline=(56, 189, 248, 220), width=2)
+        cx0, cy0, cx1, cy1 = 180, 114, 1100, 568
+        dr.rounded_rectangle((cx0, cy0, cx1, cy1), radius=16, fill=(11, 14, 20, 236), outline=(56, 189, 248, 230), width=2)
         dr.text((640, 162), "VISION-ONLY 14-DOF IN 3D MUJOCO", font=F_BIG, fill=TEXT_W, anchor="mm")
         ba_ = closing_stats.get("byte_audit", {})
         zb_ = ba_.get("compressed_bytes", 0) / 1024.0
-        dr.text((640, 202), f"0 NN  ·  0 Demos  ·  {code_kb:.1f} KB Code + {model_b} B Vision ({zb_:.1f} KB total zstd-19)", font=F_SUB, fill=(125, 211, 252, 255), anchor="mm")
+        dr.text((640, 202), f"0 NN  ·  0 Demos  ·  {code_kb:.1f} KB Code + {model_b} B Vision ({zb_:.1f} KB zstd-19)", font=F_SUB, fill=(125, 211, 252, 255), anchor="mm")
         sm_ = closing_stats.get("summary", {})
         ov_ = closing_stats.get("overall", {})
         rows = [
             ("Stage 1 + Perturbation (JEPA)", sm_.get("stage1_perturb")),
-            ("Stage 2 Clutter (JEPA)", sm_.get("stage2_clutter")),
-            ("Stage 3 Unseen Words + Font", sm_.get("stage3_unseen")),
+            ("Stage 2 Clutter (JEPA, 10-16 dist.)", sm_.get("stage2_clutter")),
+            ("Stage 3 Unseen Words + Font (verdanab)", sm_.get("stage3_unseen")),
         ]
-        y_row = 270
+        y_row = 272
         for name, st_ in rows:
-            pct = f"{st_['passed']}/{st_['total']}  ({st_['rate']*100:.0f}%)" if st_ else "—"
-            dr.rounded_rectangle((300, y_row - 24, 980, y_row + 24), radius=8, fill=(24, 30, 42, 240))
-            dr.text((325, y_row), name, font=F_SUB, fill=TEXT_W, anchor="lm")
-            dr.text((955, y_row), pct, font=F_SUB, fill=(74, 222, 128, 255), anchor="rm")
+            if st_:
+                sa = st_.get("mean_slot_acc")
+                sa_txt = f"  ·  slot {sa*100:.1f}%" if sa is not None else ""
+                pct = f"{st_['passed']}/{st_['total']}  ({st_['rate']*100:.1f}%){sa_txt}"
+            else:
+                pct = "—"
+            dr.rounded_rectangle((230, y_row - 24, 1050, y_row + 24), radius=8, fill=(24, 30, 42, 242))
+            dr.text((255, y_row), name, font=F_SUB, fill=TEXT_W, anchor="lm")
+            dr.text((1025, y_row), pct, font=F_SUB, fill=(74, 222, 128, 255), anchor="rm")
             y_row += 62
-        tot_txt = f"Held-Out Overall: {ov_['passed']}/{ov_['total']} ({ov_['rate']*100:.1f}%)" if ov_ else ""
-        dr.text((640, 472), tot_txt, font=F_TITLE, fill=(250, 204, 21, 255), anchor="mm")
-        dr.text((640, 514), "Input: 3 RGB cameras + target word only  ·  Output: ctrl[0..13] every step", font=F_MED, fill=TEXT_DIM, anchor="mm")
+        ov_lb = ov_.get("cp95_lb_1s")
+        ov_sa = ov_.get("mean_slot_acc")
+        extra = ""
+        if ov_lb is not None:
+            extra += f"  ·  95% LB {ov_lb*100:.1f}%"
+        if ov_sa is not None:
+            extra += f"  ·  slot {ov_sa*100:.1f}%"
+        tot_txt = f"Blind Held-Out: {ov_['passed']}/{ov_['total']} ({ov_['rate']*100:.1f}%){extra}" if ov_ else ""
+        dr.text((640, 474), tot_txt, font=F_TITLE, fill=(250, 204, 21, 255), anchor="mm")
+        dr.text((640, 516), "Input: 3 RGB cameras + target word only  ·  Output: ctrl[0..13] every step", font=F_MED, fill=TEXT_DIM, anchor="mm")
 
     out = Image.alpha_composite(img, ov)
     if closing_stats is None:
@@ -247,22 +259,38 @@ def _record_act(
             mid_saved = True
             keyframes[f"{kf_prefix}_mid"] = fr
     if done and info.get("success"):
-        # Smooth 15-step arm-home retreat so completed blocks are 100% unobstructed!
-        from mj_demo.policy_mj import ih
-        home_ctrl = np.concatenate([ih(0), ih(1)])
+        # Smooth 2-phase arm-home retreat (vertical lift to z=0.22 FIRST, then glide home)
+        # so the gripper NEVER sweeps completed blocks off the rail!
+        from mj_demo.policy_mj import fk, ih, ik
         q_cur = np.asarray(policy.q, np.float32).copy()
-        for r_i in range(1, 16):
-            alpha = r_i / 15.0
-            cmd = (1.0 - alpha) * q_cur + alpha * home_ctrl
-            obs, _, info_r = env.step(cmd)
-            raw = env.render_showcase()
-            last_raw = raw
-            info_show = dict(info)
-            info_show["perturb_active"] = False
-            fr = _draw_overlay(raw, obs, info_show, policy, act_badge, act_sub, sc.target_word, code_kb, model_b, solved_flash=True)
-            proc.stdin.write(fr.tobytes())
-            frames_written += 1
-            last_frame = fr
+        lift_parts = []
+        for a in (0, 1):
+            qa = q_cur[a * 7:(a + 1) * 7]
+            ex, ey, ez, _ = fk(a, qa)
+            if ez < 0.18:
+                lift_parts.append(ik(a, complex(ex, ey), 0.22, float(qa[5]), 0.034))
+            else:
+                lift_parts.append(qa.copy())
+        lift_ctrl = np.concatenate(lift_parts)
+        home_ctrl = np.concatenate([ih(0), ih(1)])
+        phases = []
+        if float(np.max(np.abs(lift_ctrl - q_cur))) > 0.02:
+            phases.append((q_cur, lift_ctrl, 10))
+        phases.append((lift_ctrl, home_ctrl, 12))
+        for p_from, p_to, n_st in phases:
+            for r_i in range(1, n_st + 1):
+                u = r_i / float(n_st)
+                alpha = u * u * (3.0 - 2.0 * u)
+                cmd = (1.0 - alpha) * p_from + alpha * p_to
+                obs, _, _ = env.step(cmd)
+                raw = env.render_showcase()
+                last_raw = raw
+                info_show = dict(info)
+                info_show["perturb_active"] = False
+                fr = _draw_overlay(raw, obs, info_show, policy, act_badge, act_sub, sc.target_word, code_kb, model_b, solved_flash=True)
+                proc.stdin.write(fr.tobytes())
+                frames_written += 1
+                last_frame = fr
     if last_frame is not None:
         keyframes[f"{kf_prefix}_end"] = last_frame
         for _ in range(hold_end):
@@ -277,7 +305,7 @@ def _save_contact_sheet(keyframes: dict[str, np.ndarray], out_path: Path) -> Non
         ("act1_perturb", "Act 1: Human Perturbation"),
         ("act1_end", "Act 1: JEPA Recovered"),
         ("act2_mid", "Act 2: Stage 2 Clutter"),
-        ("act3_end", "Act 3: KNIGHT Final"),
+        ("act3_end", "Act 3: VORTEX Final"),
         ("closing_card", "Closing Scoreboard"),
     ]
     tw, th = 640, 360
@@ -326,7 +354,7 @@ def main() -> None:
         acts = [
             ("ACT 1", "Stage 1 + Perturbation · JEPA (s60000)", MjScenario("stage1_perturb", 60000, "JEPA", 0, 0, True, 1, TRAIN_FONTS, 750), "act1", 2, 30),
             ("ACT 2", "Stage 2 Clutter · 20 Blocks (s61013)", MjScenario("stage2_clutter", 61013, "JEPA", 16, 1, False, 0, TRAIN_FONTS, 1000), "act2", 2, 30),
-            ("ACT 3", "Unseen Word + Font · KNIGHT (s62018)", MjScenario("stage3_unseen", 62018, "KNIGHT", 12, 1, False, 0, TEST_FONTS, 1300), "act3", 2, 30),
+            ("ACT 3", "Unseen Word + Font · VORTEX (s62057)", MjScenario("stage3_unseen", 62057, "VORTEX", 12, 1, False, 0, TEST_FONTS, 1300), "act3", 2, 30),
         ]
         last_raw = last_obs = last_info = None
         for badge, sub, sc, pref, stride, hold in acts:
@@ -335,10 +363,11 @@ def main() -> None:
             )
             total_frames += nf
             print(f"{badge} ({sc.target_word} s{sc.seed}): ok={ok} frames={nf} ({nf/FPS:.1f}s)")
-        # 3s closing scoreboard card over completed unobstructed KNIGHT 3D scene
+        # 3s closing scoreboard card over completed unobstructed VORTEX 3D scene
         if last_raw is not None:
+            tot_ep = int((stats.get("overall") or {}).get("total", 300))
             card = _draw_overlay(
-                last_raw, last_obs, last_info, policy, "DONE", "60-Ep Held-Out (60000+)", "KNIGHT", code_kb, model_b, closing_stats=stats
+                last_raw, last_obs, last_info, policy, "DONE", f"{tot_ep}-Ep Blind (60000+)", "VORTEX", code_kb, model_b, closing_stats=stats
             )
             keyframes["closing_card"] = card
             for _ in range(90):

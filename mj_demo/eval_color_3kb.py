@@ -148,23 +148,41 @@ def _draw_overlay(
 
     # Closing scoreboard badge card
     if closing_stats is not None:
-        cx0, cy0, cx1, cy1 = 210, 128, 1070, 548
-        dr.rounded_rectangle((cx0, cy0, cx1, cy1), radius=16, fill=(15, 23, 42, 234), outline=(56, 189, 248, 235), width=2)
-        dr.text((640, 178), f"{code_bytes/1024:.2f} KB Pure Python  ·  0 NN  ·  0 Demos", font=F_BIG, fill=TEXT_W, anchor="mm")
+        cx0, cy0, cx1, cy1 = 180, 120, 1100, 560
+        dr.rounded_rectangle((cx0, cy0, cx1, cy1), radius=16, fill=(15, 23, 42, 238), outline=(56, 189, 248, 240), width=2)
+        dr.text((640, 168), f"{code_bytes:,} B ({code_bytes/1024:.2f} KB) Pure Python  ·  0 NN  ·  0 Demos", font=F_HERO, fill=TEXT_W, anchor="mm")
         ov_ = closing_stats.get("overall", {})
         sm_ = closing_stats.get("summary", {})
-        dr.text((640, 222), f"Pure Vision -> 14-DOF Joints  ·  {ov_.get('passed', 0)}/{ov_.get('total', 50)} Held-Out ({ov_.get('rate', 0)*100:.1f}%)", font=F_HERO, fill=(74, 222, 128, 255), anchor="mm")
-        y_r = 290
-        for label, key in (("Color Tabletop Clean (seeds 70000..70024)", "color_clean"), ("Color Tabletop + 3D Perturb (seeds 70100..70124)", "color_perturb")):
+        lb1 = ov_.get("cp95_lower_one_sided")
+        lb_txt = f"  ·  95% LB {lb1*100:.2f}%" if lb1 is not None else ""
+        dr.text((640, 214), f"{ov_.get('passed', 0)}/{ov_.get('total', 200)} Held-Out Blind ({ov_.get('rate', 0)*100:.1f}%){lb_txt}", font=F_BIG, fill=(74, 222, 128, 255), anchor="mm")
+
+        eps_list = closing_stats.get("episodes") or []
+        def _seed_span(stage_key: str, default_span: str) -> str:
+            seeds = [int(e["seed"]) for e in eps_list if e.get("stage") == stage_key and "seed" in e]
+            return f"seeds {min(seeds)}..{max(seeds)}" if seeds else default_span
+
+        clean_span = _seed_span("color_clean", "seeds 70000..70099")
+        pert_span = _seed_span("color_perturb", "seeds 70100..70199")
+        y_r = 286
+        for label, key in ((f"Color Tabletop Clean ({clean_span})", "color_clean"), (f"Color Tabletop + 3D Perturb ({pert_span})", "color_perturb")):
             st_ = sm_.get(key, {})
-            pct = f"{st_.get('passed', 0)}/{st_.get('total', 25)}  ({st_.get('rate', 0)*100:.0f}%)  ·  avg {st_.get('mean_steps', 0):.0f} st"
-            dr.rounded_rectangle((260, y_r - 24, 1020, y_r + 24), radius=8, fill=(30, 41, 59, 240))
-            dr.text((284, y_r), label, font=F_SUB, fill=TEXT_W, anchor="lm")
-            dr.text((996, y_r), pct, font=F_MED, fill=(125, 211, 252, 255), anchor="rm")
+            pct = f"{st_.get('passed', 0)}/{st_.get('total', 100)}  ({st_.get('rate', 0)*100:.1f}%)  ·  avg {st_.get('mean_steps', 0):.0f} st"
+            dr.rounded_rectangle((230, y_r - 24, 1050, y_r + 24), radius=8, fill=(30, 41, 59, 242))
+            dr.text((254, y_r), label, font=F_SUB, fill=TEXT_W, anchor="lm")
+            dr.text((1026, y_r), pct, font=F_MED, fill=(125, 211, 252, 255), anchor="rm")
             y_r += 62
+
+        psa = (closing_stats.get("per_slot_acc") or {}).get("overall") or {}
+        if psa:
+            sp = sum(int(v.get("passed", 0)) for v in psa.values())
+            st_tot = sum(int(v.get("total", 0)) for v in psa.values())
+            slot_txt = f"Per-slot {sp}/{st_tot} ({sp/max(st_tot,1)*100:.2f}%)"
+        else:
+            slot_txt = "Per-slot N/A"
         sha_s = closing_stats.get("policy_sha256", "")[:12]
-        dr.text((640, 444), f"Exact file size: {code_bytes:,} B UTF-8  ·  0 B external weights  ·  AST anti-cheat: []", font=F_SUB, fill=(250, 204, 21, 255), anchor="mm")
-        dr.text((640, 488), f"Input: 3 RGB cameras + target word only  ·  Output: ctrl[0..13] every step  ·  SHA-256 {sha_s}...", font=F_SM, fill=TEXT_DIM, anchor="mm")
+        dr.text((640, 444), f"Pure RGB -> 14-DOF Joints  ·  {slot_txt}  ·  0 B weights  ·  AST: []", font=F_SUB, fill=(250, 204, 21, 255), anchor="mm")
+        dr.text((640, 490), f"Input: 3 RGB cameras + target word only  ·  Output: ctrl[0..13] every step  ·  SHA-256 {sha_s}...", font=F_SM, fill=TEXT_DIM, anchor="mm")
 
     out = Image.alpha_composite(img, ov)
     if closing_stats is None:

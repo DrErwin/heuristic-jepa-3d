@@ -25,7 +25,7 @@
       visionAlert: "Isolation Issue",
       githubAria: "Open GitHub repository",
       envBarAria: "Environment and camera quality controls",
-      envGeneralOnly: "Generalized 18.9 KB mode only",
+      envGeneralOnly: "Generalized 23.1 KB mode only",
       viewportAria: "Live 3D dual-arm viewport. Drag blocks to perturb",
       viewportAlt: "Live 3D dual-arm viewport",
       cameraAria: "Camera presets",
@@ -56,10 +56,10 @@
       controlRailAria: "Control panel",
       versionTaskTitle: "Version & Task",
       versionAria: "Algorithm version",
-      verSimple: "Minimal 3.58 KB",
-      verGeneral: "Generalized 18.9 KB",
-      verSimpleCode: "Minimal · 3.58 KB",
-      verGeneralCode: "Generalized · 18.9 KB + 511 B",
+      verSimple: "Minimal 4.38 KB",
+      verGeneral: "Generalized 23.1 KB",
+      verSimpleCode: "Minimal · 4.38 KB",
+      verGeneralCode: "Generalized · 23.1 KB + 511 B",
       taskAria: "Task selector",
       taskS1: "Spell JEPA",
       taskS2: "Clutter JEPA",
@@ -116,42 +116,43 @@
       decodeDoneAnim: (b, ms) => `Decoded 26 letters (${b} B, ${ms} ms)`,
       protoAria: "26 letter templates",
       videoMissing: "Video pending",
-      videoSimpleTitle: "Minimal · 3.58 KB",
-      videoSimpleSub: "4 colored blocks with disturbance recovery",
+      videoSimpleTitle: "Minimal · 4.38 KB",
+      videoSimpleSub: "4 colored blocks · 100/100 perturbation recovery",
       videoSimpleStats: [
         ["Weights", "None"],
-        ["Overall", "72%"],
-        ["Slot Fit", "91.5%"],
+        ["Blind 200-ep", "99.5%"],
+        ["Perturb", "100%"],
       ],
-      videoGenTitle: "Generalized · 18.9 KB + 511 B",
-      videoGenSub: "Three-stage live run in clutter and unseen words",
+      videoGenTitle: "Generalized · 23.1 KB + 511 B",
+      videoGenSub: "Three-stage live run · 9.8 KB zstd-19 total",
       videoGenStats: [
         ["Stage 1", "95%"],
-        ["Clutter Fit", "90%"],
-        ["3D Letters", "100%"],
+        ["Stage 2", "91%"],
+        ["S3 Slot", "81.2%"],
       ],
-      benchSimpleTitle: "Minimal · 3.58 KB",
-      benchSimpleSub: "50 blind trials · Zero external weights",
+      benchSimpleTitle: "Minimal · 4.38 KB (4,489 B)",
+      benchSimpleSub: "200 blind trials · Zero external weights · 95% LB 97.65%",
       benchOverall: "Overall Pass",
       benchClean: "Clean",
       benchPerturb: "Perturbed",
-      benchSlotFit: "Slot Fit",
-      benchGenTitle: "Generalized · 18.9 KB + 511 B",
-      benchGenSub: "60 blind trials · Zero-shot vision",
-      benchS1Hero: "Stage 1 Perturb",
+      benchSlotFit: "Per-Slot Accuracy",
+      benchGenTitle: "Generalized · 23.1 KB + 511 B",
+      benchGenSub: "300 blind trials · 9.8 KB zstd-19 · 95% LB 72.65%",
+      benchS1Hero: "Overall 300-ep",
       benchS1: "Stage 1 · Perturbed",
-      benchS2: "Stage 2 · Clutter",
-      benchS2Note: (s) => `Slot fit ${s}`,
-      benchS3: "Stage 3 · Unseen Words & Fonts",
-      benchS3Note: (s, d) => `Slot fit ${s} · Same-font dev ${d}`,
+      benchS1Note: (s, lb) => `Slot fit ${s} · 95% LB ${lb}`,
+      benchS2: "Stage 2 · Clutter (10–16 dist.)",
+      benchS2Note: (s, lb) => `Slot fit ${s} · 95% LB ${lb}`,
+      benchS3: "Stage 3 · Unseen Words & Font (verdanab)",
+      benchS3Note: (s, lb) => `Slot fit ${s} · 95% LB ${lb}`,
       benchBrainTitle: "511-Byte Zero-Shot Vision Brain",
       benchBrainSub: "Recognizes 3D blocks without 3D training",
       benchMaple: "Uniform Maple",
       benchMapleNote: (n) => `${n}/${n} exact`,
       benchPastel: "Random Pastel",
       benchPastelNote: (ok, n) => `${ok}/${n} exact`,
-      toastSimple: "Switched to Minimal 3.58 KB",
-      toastGeneral: "Switched to Generalized 18.9 KB",
+      toastSimple: "Switched to Minimal 4.38 KB",
+      toastGeneral: "Switched to Generalized 23.1 KB",
       toastWordErr: "Enter 2–9 English letters",
       toastQueueStart: (q) => `Queue started · ${q}`,
       toastSpellStart: (w) => `Spelling ${w}`,
@@ -183,7 +184,7 @@
       visionAlert: "隔离异常",
       githubAria: "打开 GitHub 仓库",
       envBarAria: "环境与画质选项",
-      envGeneralOnly: "仅泛化 18.9 KB 模式可调",
+      envGeneralOnly: "仅泛化 23.1 KB 模式可调",
       viewportAria: "实时三维机械臂主画面，按住木块可拖动扰动",
       viewportAlt: "3D 双臂机械臂实时画面",
       cameraAria: "机位切换",
@@ -214,10 +215,10 @@
       controlRailAria: "操控面板",
       versionTaskTitle: "版本与任务",
       versionAria: "算法版本切换",
-      verSimple: "极简 3.58 KB",
-      verGeneral: "泛化 18.9 KB",
-      verSimpleCode: "极简版 · 3.58 KB",
-      verGeneralCode: "泛化版 · 18.9 KB + 511 B",
+      verSimple: "极简 4.38 KB",
+      verGeneral: "泛化 23.1 KB",
+      verSimpleCode: "极简版 · 4.38 KB",
+      verGeneralCode: "泛化版 · 23.1 KB + 511 B",
       taskAria: "泛化任务选择",
       taskS1: "拼 JEPA",
       taskS2: "杂乱 JEPA",
@@ -274,42 +275,43 @@
       decodeDoneAnim: (b, ms) => `已还原 26 个字母（${b} B，${ms} ms）`,
       protoAria: "26 个字母原型网格",
       videoMissing: "视频待生成",
-      videoSimpleTitle: "极简版 · 3.58 KB",
-      videoSimpleSub: "4 彩色块抗扰动",
+      videoSimpleTitle: "极简版 · 4.38 KB",
+      videoSimpleSub: "4 彩色块 · 100/100 扰动全恢复",
       videoSimpleStats: [
         ["参数", "零外部参数"],
-        ["总计", "72%"],
-        ["到位", "91.5%"],
+        ["200 局盲测", "99.5%"],
+        ["扰动恢复", "100%"],
       ],
-      videoGenTitle: "泛化版 · 18.9 KB + 511 B",
-      videoGenSub: "三关全能展示",
+      videoGenTitle: "泛化版 · 23.1 KB + 511 B",
+      videoGenSub: "三关全能展示 · 9.8 KB zstd-19 总计",
       videoGenStats: [
-        ["抗扰动", "95%"],
-        ["杂乱到位", "90%"],
-        ["认 3D 字母", "100%"],
+        ["第一关", "95%"],
+        ["第二关", "91%"],
+        ["未见字体单格", "81.2%"],
       ],
-      benchSimpleTitle: "极简版 · 3.58 KB",
-      benchSimpleSub: "50 局全新盲测 · 零外部参数",
+      benchSimpleTitle: "极简版 · 4.38 KB (4,489 B)",
+      benchSimpleSub: "200 局盲测 · 零外部参数 · 95% 下界 97.65%",
       benchOverall: "总计通过",
       benchClean: "常规",
       benchPerturb: "扰动",
-      benchSlotFit: "格子到位",
-      benchGenTitle: "泛化版 · 18.9 KB + 511 B",
-      benchGenSub: "60 局全新盲测 · 零样本视觉",
-      benchS1Hero: "第一关抗扰动",
+      benchSlotFit: "单格到位率",
+      benchGenTitle: "泛化版 · 23.1 KB + 511 B",
+      benchGenSub: "300 局盲测 · 9.8 KB zstd-19 · 95% 下界 72.65%",
+      benchS1Hero: "300 局总计",
       benchS1: "第一关 抗扰动",
-      benchS2: "第二关 杂乱",
-      benchS2Note: (s) => `格子到位 ${s}`,
-      benchS3: "第三关 未见新词与字体",
-      benchS3Note: (s, d) => `格子到位 ${s} · 同字体开发集 ${d}`,
+      benchS1Note: (s, lb) => `单格到位 ${s} · 95% 下界 ${lb}`,
+      benchS2: "第二关 杂乱（10–16 干扰块）",
+      benchS2Note: (s, lb) => `单格到位 ${s} · 95% 下界 ${lb}`,
+      benchS3: "第三关 未见新词与字体 (verdanab)",
+      benchS3Note: (s, lb) => `单格到位 ${s} · 95% 下界 ${lb}`,
       benchBrainTitle: "511 B 零样本视觉大脑",
       benchBrainSub: "未经任何三维画面训练，直接识别字母",
       benchMaple: "原木统一色",
       benchMapleNote: (n) => `${n}/${n} 全部认对`,
       benchPastel: "随机多色",
       benchPastelNote: (ok, n) => `${ok}/${n} 认对`,
-      toastSimple: "已切到极简 3.58 KB",
-      toastGeneral: "已切到泛化 18.9 KB",
+      toastSimple: "已切到极简 4.38 KB",
+      toastGeneral: "已切到泛化 23.1 KB",
       toastWordErr: "请输入 2–9 个英文字母",
       toastQueueStart: (q) => `队列已启动 · ${q}`,
       toastSpellStart: (w) => `开始拼词 ${w}`,
@@ -1610,22 +1612,42 @@
     const g = meta.benchmarks.general_3d || {};
     const b = meta.benchmarks.brain_511 || {};
 
-    const cleanRate = c.clean_rate ?? 0.8;
-    const perturbRate = c.perturb_rate ?? 0.64;
-    const totalRate = c.overall_rate ?? 0.72;
-    const cSlot = c.slot_acc ?? 0.915;
+    const cleanRate = c.clean_rate ?? 0.99;
+    const perturbRate = c.perturb_rate ?? 1.0;
+    const totalRate = c.overall_rate ?? 0.995;
+    const cSlot = c.slot_acc ?? 0.9988;
+    const cSlotsP = c.slots_passed ?? 799;
+    const cSlotsT = c.slots_total ?? 800;
+    const cLb1 = c.cp95_lb_1s ?? 0.9765;
+    const cCleanLb = c.clean_lb_1s ?? 0.9534;
+    const cPertLb = c.perturb_lb_1s ?? 0.9705;
+    const cTotalEp = c.overall_total ?? 200;
 
+    const gTotRate = g.overall_rate ?? 0.77;
+    const gTotPassed = g.overall_passed ?? 231;
+    const gTotEp = g.overall_total ?? 300;
+    const gLb1 = g.cp95_lb_1s ?? 0.7265;
+    const gZstdKb = ((g.compressed_bytes ?? 9996) / 1024).toFixed(1);
     const s1Rate = g.s1_rate ?? 0.95;
-    const s2Rate = g.s2_rate ?? 0.65;
-    const s2Slot = g.s2_slot_acc ?? 0.9;
-    const s3Rate = g.s3_rate ?? 0.2;
-    const s3Slot = g.s3_slot_acc ?? 0.6748;
-    const s3Dev = g.s3_same_font_dev_rate ?? 0.9;
+    const s1Slot = g.s1_slot_acc ?? 0.9875;
+    const s1Lb = g.s1_lb_1s ?? 0.8977;
+    const s2Rate = g.s2_rate ?? 0.91;
+    const s2Slot = g.s2_slot_acc ?? 0.97;
+    const s2Lb = g.s2_lb_1s ?? 0.8482;
+    const s3Rate = g.s3_rate ?? 0.45;
+    const s3Slot = g.s3_slot_acc ?? 0.8115;
+    const s3Lb = g.s3_lb_1s ?? 0.3652;
 
     const mapleRate = b.maple_rate ?? 1.0;
     const pastelRate = b.pastel_rate ?? 0.9712;
 
     const fmtPair = (rateStr, p, tot) => (lang === "zh" ? `${rateStr}（${p}/${tot}）` : `${rateStr} (${p}/${tot})`);
+    const cSub = lang === "zh"
+      ? `${cTotalEp} 局盲测 · 零外部参数 · 95% 下界 ${(cLb1 * 100).toFixed(2)}%`
+      : `${cTotalEp} blind trials · Zero external weights · 95% LB ${(cLb1 * 100).toFixed(2)}%`;
+    const gSub = lang === "zh"
+      ? `${gTotEp} 局盲测 · ${gZstdKb} KB zstd-19 · 95% 下界 ${(gLb1 * 100).toFixed(2)}%`
+      : `${gTotEp} blind trials · ${gZstdKb} KB zstd-19 · 95% LB ${(gLb1 * 100).toFixed(2)}%`;
 
     $("#benchContent").innerHTML = `
       <div class="bench-grid">
@@ -1633,17 +1655,17 @@
           <div class="score-head">
             <div>
               <h3 class="score-title">${escapeHtml(t("benchSimpleTitle"))}</h3>
-              <p class="score-sub">${escapeHtml(t("benchSimpleSub"))}</p>
+              <p class="score-sub">${escapeHtml(cSub)}</p>
             </div>
             <div class="hero-kpi">
-              <div class="hero-kpi-val emerald">${pct(totalRate, 0)}</div>
-              <div class="hero-kpi-lbl">${escapeHtml(t("benchOverall"))}</div>
+              <div class="hero-kpi-val emerald">${pct(totalRate, 1)}</div>
+              <div class="hero-kpi-lbl">${escapeHtml(fmtPair(t("benchOverall"), c.overall_passed ?? 199, cTotalEp))}</div>
             </div>
           </div>
           <div class="metric-list">
-            ${barRowHtml(t("benchClean"), cleanRate * 100, fmtPair(pct(cleanRate, 0), c.clean_passed ?? 20, c.clean_total ?? 25), "emerald")}
-            ${barRowHtml(t("benchPerturb"), perturbRate * 100, fmtPair(pct(perturbRate, 0), c.perturb_passed ?? 16, c.perturb_total ?? 25), "maple")}
-            ${barRowHtml(t("benchSlotFit"), cSlot * 100, pct(cSlot, 1), "cyan")}
+            ${barRowHtml(t("benchClean"), cleanRate * 100, fmtPair(pct(cleanRate, 1), c.clean_passed ?? 99, c.clean_total ?? 100), "emerald", lang === "zh" ? `95% 下界 ${(cCleanLb * 100).toFixed(2)}%` : `95% LB ${(cCleanLb * 100).toFixed(2)}%`)}
+            ${barRowHtml(t("benchPerturb"), perturbRate * 100, fmtPair(pct(perturbRate, 0), c.perturb_passed ?? 100, c.perturb_total ?? 100), "maple", lang === "zh" ? `95% 下界 ${(cPertLb * 100).toFixed(2)}%` : `95% LB ${(cPertLb * 100).toFixed(2)}%`)}
+            ${barRowHtml(t("benchSlotFit"), cSlot * 100, fmtPair(pct(cSlot, 2), cSlotsP, cSlotsT), "cyan")}
           </div>
         </article>
 
@@ -1651,17 +1673,17 @@
           <div class="score-head">
             <div>
               <h3 class="score-title">${escapeHtml(t("benchGenTitle"))}</h3>
-              <p class="score-sub">${escapeHtml(t("benchGenSub"))}</p>
+              <p class="score-sub">${escapeHtml(gSub)}</p>
             </div>
             <div class="hero-kpi">
-              <div class="hero-kpi-val cyan">${pct(s1Rate, 0)}</div>
-              <div class="hero-kpi-lbl">${escapeHtml(t("benchS1Hero"))}</div>
+              <div class="hero-kpi-val cyan">${pct(gTotRate, 1)}</div>
+              <div class="hero-kpi-lbl">${escapeHtml(fmtPair(t("benchS1Hero"), gTotPassed, gTotEp))}</div>
             </div>
           </div>
           <div class="metric-list">
-            ${barRowHtml(t("benchS1"), s1Rate * 100, fmtPair(pct(s1Rate, 0), g.s1_passed ?? 19, g.s1_total ?? 20), "emerald")}
-            ${barRowHtml(t("benchS2"), s2Rate * 100, fmtPair(pct(s2Rate, 0), g.s2_passed ?? 13, g.s2_total ?? 20), "cyan", t("benchS2Note", pct(s2Slot, 0)))}
-            ${barRowHtml(t("benchS3"), s3Rate * 100, fmtPair(pct(s3Rate, 0), g.s3_passed ?? 4, g.s3_total ?? 20), "coral", t("benchS3Note", pct(s3Slot, 1), pct(s3Dev, 0)))}
+            ${barRowHtml(t("benchS1"), s1Rate * 100, fmtPair(pct(s1Rate, 1), g.s1_passed ?? 95, g.s1_total ?? 100), "emerald", t("benchS1Note", pct(s1Slot, 1), `${(s1Lb * 100).toFixed(1)}%`))}
+            ${barRowHtml(t("benchS2"), s2Rate * 100, fmtPair(pct(s2Rate, 1), g.s2_passed ?? 91, g.s2_total ?? 100), "cyan", t("benchS2Note", pct(s2Slot, 1), `${(s2Lb * 100).toFixed(1)}%`))}
+            ${barRowHtml(t("benchS3"), s3Rate * 100, fmtPair(pct(s3Rate, 1), g.s3_passed ?? 45, g.s3_total ?? 100), "coral", t("benchS3Note", pct(s3Slot, 1), `${(s3Lb * 100).toFixed(1)}%`))}
           </div>
         </article>
       </div>

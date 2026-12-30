@@ -96,7 +96,7 @@ CODE_CATALOG: list[dict[str, Any]] = [
     {
         "key": "color_3kb",
         "group": "极简版",
-        "title": "极简版 · 3.58 KB",
+        "title": "极简版 · 4.38 KB",
         "subtitle": "零外部参数 · 四色纯视觉 14 关节直控",
         "path": ROOT / "mj_demo" / "policy_color_3kb.py",
         "model_path": None,
@@ -104,7 +104,7 @@ CODE_CATALOG: list[dict[str, Any]] = [
     {
         "key": "general_3d",
         "group": "泛化版",
-        "title": "泛化版 · 18.9 KB",
+        "title": "泛化版 · 23.1 KB",
         "subtitle": "511 B 视觉大脑 · 同色杂乱与任意单词",
         "path": ROOT / "mj_demo" / "policy_mj.py",
         "model_path": DEFAULT_MODEL,
@@ -272,8 +272,8 @@ def build_meta_payload() -> dict[str, Any]:
 
     videos = []
     video_meta = [
-        ("color_3kb", "极简版 · 3.58 KB", "4 彩色块抗扰动"),
-        ("general_3stage", "泛化版 · 18.9 KB + 511 B", "三关全能展示"),
+        ("color_3kb", "极简版 · 4.38 KB", "4 彩色块抗扰动"),
+        ("general_3stage", "泛化版 · 23.1 KB + 511 B", "三关全能展示"),
     ]
     for vkey, title, desc in video_meta:
         vp = VIDEOS[vkey]
@@ -309,20 +309,35 @@ def build_meta_payload() -> dict[str, Any]:
     if color_res:
         cs = color_res.get("summary") or {}
         co = color_res.get("overall") or {}
+        psa = (color_res.get("per_slot_acc") or {}).get("overall") or {}
+        if psa:
+            c_slots_passed = sum(int(v.get("passed", 0)) for v in psa.values())
+            c_slots_total = sum(int(v.get("total", 0)) for v in psa.values())
+            c_slot_rate = round(c_slots_passed / max(c_slots_total, 1), 4)
+        else:
+            c_slots_passed = 799
+            c_slots_total = 800
+            c_slot_rate = color_slot_acc if color_slot_acc is not None else 0.9988
         color_card = {
-            "code_bytes": color_res.get("policy_bytes_utf8", 3664),
+            "code_bytes": color_res.get("policy_bytes_utf8", 4489),
             "model_bytes": 0,
-            "total_episodes": co.get("total", 50),
-            "clean_passed": (cs.get("color_clean") or {}).get("passed", 20),
-            "clean_total": (cs.get("color_clean") or {}).get("total", 25),
-            "clean_rate": round(float((cs.get("color_clean") or {}).get("rate", 0.80)), 4),
-            "perturb_passed": (cs.get("color_perturb") or {}).get("passed", 16),
-            "perturb_total": (cs.get("color_perturb") or {}).get("total", 25),
-            "perturb_rate": round(float((cs.get("color_perturb") or {}).get("rate", 0.64)), 4),
-            "overall_passed": co.get("passed", 36),
-            "overall_total": co.get("total", 50),
-            "overall_rate": round(float(co.get("rate", 0.72)), 4),
-            "slot_acc": color_slot_acc if color_slot_acc is not None else 0.915,
+            "total_episodes": co.get("total", 200),
+            "clean_passed": (cs.get("color_clean") or {}).get("passed", 99),
+            "clean_total": (cs.get("color_clean") or {}).get("total", 100),
+            "clean_rate": round(float((cs.get("color_clean") or {}).get("rate", 0.99)), 4),
+            "clean_lb_1s": round(float((cs.get("color_clean") or {}).get("cp95_lower_one_sided", 0.9534)), 4),
+            "perturb_passed": (cs.get("color_perturb") or {}).get("passed", 100),
+            "perturb_total": (cs.get("color_perturb") or {}).get("total", 100),
+            "perturb_rate": round(float((cs.get("color_perturb") or {}).get("rate", 1.0)), 4),
+            "perturb_lb_1s": round(float((cs.get("color_perturb") or {}).get("cp95_lower_one_sided", 0.9705)), 4),
+            "overall_passed": co.get("passed", 199),
+            "overall_total": co.get("total", 200),
+            "overall_rate": round(float(co.get("rate", 0.995)), 4),
+            "cp95_lb_1s": round(float(co.get("cp95_lower_one_sided", 0.9765)), 4),
+            "cp95_lb_2s": round(float(co.get("cp95_lower_two_sided", 0.9725)), 4),
+            "slots_passed": c_slots_passed,
+            "slots_total": c_slots_total,
+            "slot_acc": c_slot_rate,
             "ast_violations": len(color_res.get("ast_violations") or []),
         }
 
@@ -332,22 +347,30 @@ def build_meta_payload() -> dict[str, Any]:
         mo = mj_res.get("overall") or {}
         ba = mj_res.get("byte_audit") or {}
         general_card = {
-            "code_bytes": ba.get("code_bytes", 19345),
+            "code_bytes": ba.get("code_bytes", 23609),
             "model_bytes": ba.get("model_bytes", 511),
-            "total_episodes": mo.get("total", 60),
-            "s1_passed": (ms.get("stage1_perturb") or {}).get("passed", 19),
-            "s1_total": (ms.get("stage1_perturb") or {}).get("total", 20),
+            "compressed_bytes": ba.get("compressed_bytes", 9996),
+            "total_episodes": mo.get("total", 300),
+            "overall_passed": mo.get("passed", 231),
+            "overall_total": mo.get("total", 300),
+            "overall_rate": round(float(mo.get("rate", 0.77)), 4),
+            "overall_slot_acc": round(float(mo.get("mean_slot_acc", 0.9129)), 4),
+            "cp95_lb_1s": round(float(mo.get("cp95_lb_1s", 0.7265)), 4),
+            "s1_passed": (ms.get("stage1_perturb") or {}).get("passed", 95),
+            "s1_total": (ms.get("stage1_perturb") or {}).get("total", 100),
             "s1_rate": round(float((ms.get("stage1_perturb") or {}).get("rate", 0.95)), 4),
             "s1_slot_acc": round(float((ms.get("stage1_perturb") or {}).get("mean_slot_acc", 0.9875)), 4),
-            "s2_passed": (ms.get("stage2_clutter") or {}).get("passed", 13),
-            "s2_total": (ms.get("stage2_clutter") or {}).get("total", 20),
-            "s2_rate": round(float((ms.get("stage2_clutter") or {}).get("rate", 0.65)), 4),
-            "s2_slot_acc": round(float((ms.get("stage2_clutter") or {}).get("mean_slot_acc", 0.90)), 4),
-            "s3_passed": (ms.get("stage3_unseen") or {}).get("passed", 4),
-            "s3_total": (ms.get("stage3_unseen") or {}).get("total", 20),
-            "s3_rate": round(float((ms.get("stage3_unseen") or {}).get("rate", 0.20)), 4),
-            "s3_slot_acc": round(float((ms.get("stage3_unseen") or {}).get("mean_slot_acc", 0.6748)), 4),
-            "s3_same_font_dev_rate": 0.90,
+            "s1_lb_1s": round(float((ms.get("stage1_perturb") or {}).get("cp95_lb_1s", 0.8977)), 4),
+            "s2_passed": (ms.get("stage2_clutter") or {}).get("passed", 91),
+            "s2_total": (ms.get("stage2_clutter") or {}).get("total", 100),
+            "s2_rate": round(float((ms.get("stage2_clutter") or {}).get("rate", 0.91)), 4),
+            "s2_slot_acc": round(float((ms.get("stage2_clutter") or {}).get("mean_slot_acc", 0.97)), 4),
+            "s2_lb_1s": round(float((ms.get("stage2_clutter") or {}).get("cp95_lb_1s", 0.8482)), 4),
+            "s3_passed": (ms.get("stage3_unseen") or {}).get("passed", 45),
+            "s3_total": (ms.get("stage3_unseen") or {}).get("total", 100),
+            "s3_rate": round(float((ms.get("stage3_unseen") or {}).get("rate", 0.45)), 4),
+            "s3_slot_acc": round(float((ms.get("stage3_unseen") or {}).get("mean_slot_acc", 0.8115)), 4),
+            "s3_lb_1s": round(float((ms.get("stage3_unseen") or {}).get("cp95_lb_1s", 0.3652)), 4),
             "ast_violations": len(mj_res.get("ast_violations") or []),
         }
 
@@ -448,7 +471,7 @@ def world_to_ov_uv(x: float, y: float) -> tuple[float, float]:
 
 
 def extract_color_vision_overlay(degraded_overhead: np.ndarray, policy: Any, word: str) -> dict[str, Any]:
-    """Pure-vision overlay extractor for 3.58 KB color policy (reads ONLY degraded pixels + policy.k)."""
+    """Pure-vision overlay extractor for 4.38 KB color policy (reads ONLY degraded pixels + policy.k)."""
     tracks: list[dict[str, Any]] = []
     if degraded_overhead is not None and degraded_overhead.shape[0] > 40:
         sub = degraded_overhead[28:]
